@@ -1,0 +1,220 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Financial Details</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI", sans-serif;
+  background:#f4fdf9;
+}
+
+.container{
+  display:flex;
+  min-height:100vh;
+  padding:40px;
+  justify-content:center;
+  align-items:flex-start;
+  gap:40px;
+}
+
+/* LEFT INPUT CARD */
+.card{
+  background:white;
+  width:380px;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h2{
+  color:#065f46;
+  margin-bottom:15px;
+  text-align:center;
+}
+
+label{
+  font-size:14px;
+  display:block;
+  margin-top:12px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+button{
+  width:100%;
+  margin-top:18px;
+  padding:12px;
+  background:#00b386;
+  color:white;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#059669;
+}
+
+/* RIGHT SUMMARY */
+.summary-container{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+
+.summary-box{
+  background:#ecfdf5;
+  padding:12px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  font-size:14px;
+  text-align:left;
+}
+
+.summary-box b{
+  color:#065f46;
+}
+
+/* BACK ARROW */
+.back-arrow{
+  position:fixed;
+  top:20px;
+  left:20px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#ecfdf5;
+  color:#065f46;
+  font-size:26px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  box-shadow:0 6px 16px rgba(0,0,0,0.15);
+  transition:0.2s;
+  z-index:1000;
+}
+
+.back-arrow:hover{
+  background:#d1fae5;
+  transform:scale(1.1);
+}
+
+/* Term Insurance Definition */
+.definition{
+  max-width:380px;
+  background:#ecfdf5;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  margin-top:20px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.definition h3{
+  color:#065f46;
+  margin-bottom:10px;
+}
+
+.definition p{
+  font-size:14px;
+  line-height:1.5;
+  color:#374151;
+}
+</style>
+</head>
+<body>
+
+<div class="back-arrow" onclick="goBack()">←</div>
+
+<div class="container">
+  <!-- LEFT INPUT CARD -->
+  <div class="card">
+    <h2>Financial Details</h2>
+
+    <label>My Desired Retirement Age</label>
+    <input type="number" id="retirementAge" placeholder="">
+
+    <label>Outstanding Home Loan (₹)</label>
+    <input type="number" id="homeLoan" placeholder="">
+
+    <label>Other Loans (Personal / Car / Education) (₹)</label>
+    <input type="number" id="otherLoan" placeholder="">
+
+    <label>Existing Savings & Investments (₹)</label>
+    <input type="number" id="savings" placeholder="">
+
+    <button onclick="showFinalResult()">Show Final Result</button>
+
+    
+  <!-- RIGHT SUMMARY -->
+  <div class="summary-container" id="summary">
+    <!-- Final summary boxes will appear here -->
+  </div>
+</div>
+
+<script>
+// GET DATA FROM PAGE 1
+//const age = localStorage.getItem("age");
+const age = Number(localStorage.getItem("age"));
+
+const income = Number(localStorage.getItem("income"));
+const cover = Number(localStorage.getItem("cover"));
+const premium = Number(localStorage.getItem("premium"));
+
+// SHOW FINAL RESULT FUNCTION
+
+
+function showFinalResult(){
+  let homeLoan = Number(document.getElementById("homeLoan").value || 0);
+  let otherLoan = Number(document.getElementById("otherLoan").value || 0);
+  let savings = Number(document.getElementById("savings").value || 0);
+  let retirementAge = Number(document.getElementById("retirementAge").value || 0);
+
+  let netLiability = (homeLoan + otherLoan) - savings;
+
+  let ageRetirementSum = age + retirementAge;
+
+  document.getElementById("summary").innerHTML = `
+    <div class="summary-box"><b>Current Age:</b> ${age}</div>
+    <div class="summary-box"><b>Retirement Age:</b> ${retirementAge}</div>
+    <div class="summary-box"><b>Age + Retirement Age:</b> ${ageRetirementSum}</div>
+
+    <div class="summary-box"><b>My Annual Income:</b> ₹${income.toLocaleString("en-IN")}</div>
+
+    <div class="summary-box"><b>Outstanding Home Loan:</b> ₹${homeLoan.toLocaleString("en-IN")}</div>
+    <div class="summary-box"><b>Other Loans:</b> ₹${otherLoan.toLocaleString("en-IN")}</div>
+    <div class="summary-box"><b>Existing Savings:</b> ₹${savings.toLocaleString("en-IN")}</div>
+
+    <div class="summary-box"><b>Net Liability:</b> ₹${netLiability.toLocaleString("en-IN")}</div>
+    <div class="summary-box"><b>Recommended Life Cover:</b> ₹${cover.toLocaleString("en-IN")}</div>
+
+
+  `;
+}
+
+
+
+// BACK ARROW
+function goBack(){
+  window.history.back();
+}
+</script>
+
+</body>
+</html>

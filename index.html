@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Term Insurance Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#00b386;
+  --bg:#f4fdf9;
+  --card:#ffffff;
+  --text:#1f2937;
+}
+body{
+  margin:0;
+  font-family:"Segoe UI", sans-serif;
+  background:var(--bg);
+}
+.container{
+  display:flex;
+  min-height:100vh;
+}
+.left{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.right{
+  flex:1;
+  padding:60px;
+  background:linear-gradient(135deg,#e6fff7,#f0fdfa);
+}
+.card{
+  background:var(--card);
+  width:360px;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+.field{ margin-bottom:18px; }
+label{ font-size:14px; }
+.value{ float:right; font-weight:600; }
+input[type=range]{ width:100%; margin-top:8px; accent-color:var(--primary); }
+.result{
+  background:#ecfdf5;
+  padding:15px;
+  border-radius:12px;
+  margin-top:15px;
+}
+button{
+  width:100%;
+  margin-top:15px;
+  padding:12px;
+  font-size:16px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+}
+button:hover{ background:#059669; }
+</style>
+</head>
+
+
+
+</body>
+<div class="container">
+
+  <!-- LEFT CALCULATOR -->
+  <div class="right">
+    <div class="card">
+      <h2>Term Insurance Calculator</h2>
+      <p>Quick premium estimate</p>
+
+      <div class="field">
+        <label>Age <span class="value" id="ageVal">25</span></label>
+        <input type="range" min="18" max="60" value="25" id="age">
+      </div>
+
+      <div class="field">
+        <label>Annual Income (₹)
+          <span class="value" id="incomeVal">5,00,000</span>
+        </label>
+        <input type="range" min="100000" max="5000000"
+               step="50000" value="500000" id="income">
+      </div>
+
+      <div class="field">
+        <label>Policy Term (Years)
+          <span class="value" id="termVal">30</span>
+        </label>
+        <input type="range" min="10" max="40" value="30" id="term">
+      </div>
+
+      <button onclick="calculate()">Calculate Premium</button>
+
+      <div class="result" id="result"></div>
+
+      <!-- NEXT PAGE BUTTON -->
+      <button onclick="goNext()">Calculate & Continue</button>
+    </div>
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  
+  
+</div>
+<div class="back" onclick="goBack()">←</div>
+
+<script>
+const age = document.getElementById("age");
+const income = document.getElementById("income");
+const term = document.getElementById("term");
+
+const ageVal = document.getElementById("ageVal");
+const incomeVal = document.getElementById("incomeVal");
+const termVal = document.getElementById("termVal");
+
+age.oninput = () => ageVal.innerText = age.value;
+income.oninput = () =>
+  incomeVal.innerText = Number(income.value).toLocaleString("en-IN");
+term.oninput = () => termVal.innerText = term.value;
+
+function calculate(){
+  let a = age.value;
+  let inc = income.value;
+
+  let cover = inc * 10;
+  let rate = a <= 25 ? 0.7 : a <= 35 ? 1 : a <= 45 ? 1.6 : 2.5;
+  let premium = (cover / 1000) * rate;
+
+  document.getElementById("result").innerHTML = `
+    <b>Life Cover:</b> ₹${cover.toLocaleString("en-IN")}<br>
+    <b>Estimated Premium:</b> ₹${premium.toFixed(0)} / year
+  `;
+}
+
+function goNext(){
+  let a = age.value;
+  let inc = income.value;
+  let cover = inc * 10;
+  let rate = a <= 25 ? 0.7 : a <= 35 ? 1 : a <= 45 ? 1.6 : 2.5;
+  let premium = (cover / 1000) * rate;
+
+  localStorage.setItem("age", a);
+  localStorage.setItem("income", inc);
+  localStorage.setItem("cover", cover);
+  localStorage.setItem("rate", rate);
+  localStorage.setItem("premium", premium.toFixed(0));
+
+  window.location.href = "details.html";
+}
+</script>
+<script>
+  function calculate(){
+    let inc = income.value;
+    let cover = inc * 10;
+  
+    let premium = 10000; // FIXED PREMIUM
+  
+    document.getElementById("result").innerHTML = `
+      <b>Life Cover:</b> ₹${cover.toLocaleString("en-IN")}<br>
+
+    `;
+  }
+  </script>
+  
+</body>
+</html>
